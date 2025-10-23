@@ -65,7 +65,6 @@ class ReglaValidacionCalisto(ReglaValidacion):
             raise NoCumpleLongitudMinimaError()
         if not self._contiene_numero(clave):
             raise NoTieneNumeroError(clave)
-            raise NoTieneLetraMayusculaError()
         if not self.contiene_calisto(clave):
             raise NoTienePalabraSecretaError()
         return True
