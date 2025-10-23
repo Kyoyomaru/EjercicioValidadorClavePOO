@@ -1,6 +1,4 @@
 from abc import ABC, abstractmethod
-
-import validadorclave
 from validadorclave.modelo.errores import ValidadorError, NoCumpleLongitudMinimaError, NoTieneLetraMayusculaError, \
     NoTieneLetraMinusculaError, NoTieneCaracterEspecialError, NoTieneNumeroError, NoTienePalabraSecretaError
 
@@ -11,7 +9,7 @@ class ReglaValidacion(ABC):
        self._longitud_esperada = longitud_minima
 
     def _validar_longitud(self,clave)->bool:
-        return len(clave) >= self._longitud_
+        return len(clave) >= self._longitud_esperada
 
     def _contiene_mayuscula(self,clave):
         return any(c.isupper() for c in clave)
@@ -25,8 +23,9 @@ class ReglaValidacion(ABC):
 class ReglaValidacionGanimedes(ReglaValidacion):
     def __init__(self):
         super().__init__(8)
+
     def contiene_caracter_especial(self,clave):
-        especiales = []
+        especiales = "@$%#_"
         return any(c in especiales for c in clave)
     def es_valida(self,clave:str)->bool:
         if not self._validar_longitud(clave):
@@ -58,14 +57,14 @@ class ReglaValidacionCalisto(ReglaValidacion):
     def __init__(self):
         super().__init__(6)
     def contiene_calisto(self,clave):
-        clave_lower = clave.lower()
-        if "calisto" in clave_lower and clave_lower != "calisto":
-            return True
-        return False
+        clave_lower=clave.lower()
+        return"calisto" in clave_lower and clave_lower != "calisto"
+
     def es_valida(self,clave):
-        if not self.contiene_numero(clave):
-            raise NoTieneNumeroError()
-        if not self.contiene_mayuscula(clave):
+        if not self._validar_longitud(clave):
+            raise NoCumpleLongitudMinimaError()
+        if not self._contiene_numero(clave):
+            raise NoTieneNumeroError(clave)
             raise NoTieneLetraMayusculaError()
         if not self.contiene_calisto(clave):
             raise NoTienePalabraSecretaError()
