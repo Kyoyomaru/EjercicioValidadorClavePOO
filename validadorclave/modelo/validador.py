@@ -29,9 +29,9 @@ class ReglaValidacionGanimedes(ReglaValidacion):
         return any(c in especiales for c in clave)
     def es_valida(self,clave:str)->bool:
         if not self._validar_longitud(clave):
-            raise NoCumpleLongitudMinimaError(clave)
+            raise NoCumpleLongitudMinimaError()
         if not self._contiene_mayuscula(clave):
-            raise NoTieneLetraMayusculaError(clave)
+            raise NoTieneLetraMayusculaError()
         if not self._contiene_minuscula(clave):
             raise NoTieneLetraMinusculaError(clave)
         if not self._contiene_numero(clave):
@@ -51,7 +51,7 @@ class ReglaValidacionCalisto(ReglaValidacion):
         if not self._validar_longitud(clave):
             raise NoCumpleLongitudMinimaError()
         if not self._contiene_numero(clave):
-            raise NoTieneNumeroError(clave)
+            raise NoTieneNumeroError()
         if not self.contiene_calisto(clave):
             raise NoTienePalabraSecretaError()
         return True
