@@ -1,8 +1,6 @@
 from abc import ABC, abstractmethod
 from validadorclave.modelo.errores import ValidadorError, NoCumpleLongitudMinimaError, NoTieneLetraMayusculaError, \
     NoTieneLetraMinusculaError, NoTieneCaracterEspecialError, NoTieneNumeroError, NoTienePalabraSecretaError
-
-
 class ReglaValidacion(ABC):
     @abstractmethod
     def __init__(self,longitud_minima: int):
