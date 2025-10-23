@@ -40,19 +40,6 @@ class ReglaValidacionGanimedes(ReglaValidacion):
             raise NoTieneCaracterEspecialError(clave)
         return True
 
-    def es_valida(self,clave):
-        if not self.validar_longitud(clave):
-            raise NoCumpleLongitudMinimaError()
-        if not self.contiene_mayuscula(clave):
-            raise NoTieneLetraMayusculaError()
-        if not self.contiene_minuscula(clave):
-            raise NoTieneLetraMinusculaError()
-        if not self.contiene_numero(clave):
-            raise NoTieneNumeroError()
-        if not self.contiene_caracter_especial(clave):
-            raise NoTieneCaracterEspecialError()
-        return True
-
 class ReglaValidacionCalisto(ReglaValidacion):
     def __init__(self):
         super().__init__(6)
