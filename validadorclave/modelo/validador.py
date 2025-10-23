@@ -33,19 +33,19 @@ class ReglaValidacionGanimedes(ReglaValidacion):
         if not self._contiene_mayuscula(clave):
             raise NoTieneLetraMayusculaError()
         if not self._contiene_minuscula(clave):
-            raise NoTieneLetraMinusculaError(clave)
+            raise NoTieneLetraMinusculaError()
         if not self._contiene_numero(clave):
-            raise NoTieneNumeroError(clave)
+            raise NoTieneNumeroError()
         if not self.contiene_caracter_especial(clave):
-            raise NoTieneCaracterEspecialError(clave)
+            raise NoTieneCaracterEspecialError()
         return True
 
 class ReglaValidacionCalisto(ReglaValidacion):
     def __init__(self):
         super().__init__(6)
-    def contiene_calisto(self,clave):
-        clave_lower=clave.lower()
-        return"calisto" in clave_lower and clave_lower != "calisto"
+    def contiene_calisto(self, clave):
+        clave_lower = clave.lower()
+        return "calisto" in clave_lower and clave_lower != "calisto"
 
     def es_valida(self,clave):
         if not self._validar_longitud(clave):
@@ -55,24 +55,9 @@ class ReglaValidacionCalisto(ReglaValidacion):
         if not self.contiene_calisto(clave):
             raise NoTienePalabraSecretaError()
         return True
-
-    def contiene_calisto(self, clave):
-        clave_lower = clave.lower()
-        print("DEBUG:", clave_lower)
-        if "calisto" in clave_lower and clave_lower != "calisto":
-            print("DEBUG: contiene calisto -> True")
-            return True
-        print("DEBUG: contiene calisto -> False")
-        return False
-
-
-
 class Validador:
     def __init__(self,regla):
         self.regla = regla
 
     def es_valida(self,clave):
-        try:
-            return self.regla.es_valida(clave)
-        except ValidadorError:
-            return False
+       return self.regla.es_valida(clave)
